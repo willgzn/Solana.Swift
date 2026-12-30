@@ -23,7 +23,7 @@ public struct Buffer<T: BufferLayout>: Codable {
         // Unable to get parsed data, fallback to decoding base64
         let stringData = (try? container.decode([String].self).first) ?? (try? container.decode(String.self))
         guard let string = stringData,
-              let data = Data(base64Encoded: string)?.bytes,
+              let data = Data(base64Encoded: string).map({ Array($0) }),
               data.count >= T.BUFFER_LENGTH
         else {
             value = nil
@@ -45,7 +45,7 @@ public struct PureData: Decodable {
         // Unable to get parsed data, fallback to decoding base64
         let stringData = (try? container.decode([String].self).first) ?? (try? container.decode(String.self))
         guard let string = stringData,
-              let data = Data(base64Encoded: string)?.bytes,
+              let data = Data(base64Encoded: string).map({ Array($0) }),
               data.count >= PureData.BUFFER_LENGTH
         else {
             value = nil
